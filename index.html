@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محضر الاجتماع الذكي - Smart Meeting Minutes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&family=Inter:wght@300;400;500;700&family=Roboto:wght@300;400;500;700&display=swap');
+        
+        :root {
+            --bg-primary: #f9fafb;
+            --bg-secondary: #ffffff;
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+            --border-color: #e5e7eb;
+            --accent-color: #667eea;
+            --accent-hover: #5a67d8;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #1f2937;
+            --bg-secondary: #111827;
+            --text-primary: #f9fafb;
+            --text-secondary: #9ca3af;
+            --border-color: #374151;
+            --accent-color: #818cf8;
+            --accent-hover: #6366f1;
+        }
+
+        * {
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .bg-white {
+            background-color: var(--bg-secondary) !important;
+        }
+
+        .text-gray-800 {
+            color: var(--text-primary) !important;
+        }
+
+        .text-gray-700 {
+            color: var(--text-primary) !important;
+        }
+
+        .text-gray-600 {
+            color: var(--text-secondary) !important;
+        }
+
+        .text-gray-500 {
+            color: var(--text-secondary) !important;
+        }
+
+        .border-gray-200 {
+            border-color: var(--border-color) !important;
+        }
+
+        .border-gray-300 {
+            border-color: var(--border-color) !important;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, var(--accent-color) 0%, #764ba2 100%);
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .typing-effect {
+            overflow: hidden;
+            border-right: 2px solid var(--accent-color);
+            white-space: nowrap;
+            animation: typing 3s steps(40, end);
+        }
+
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+
+        .slide-in {
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #a8edea 0%, #fed6e3 100%);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .voice-wave {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            justify-content: center;
+        }
+
+        .voice-bar {
+            width: 4px;
+            background: var(--accent-color);
+            border-radius: 3px;
+            animation: wave 1s ease-in-out infinite;
+        }
+
+        .voice-bar:nth-child(1) { animation-delay: 0.0s; height: 15px; }
+        .voice-bar:nth-child(2) { animation-delay: 0.1s; height: 25px; }
+        .voice-bar:nth-child(3) { animation-delay: 0.2s; height: 35px; }
+        .voice-bar:nth-child(4) { animation-delay: 0.3s; height: 25px; }
+        .voice-bar:nth-child(5) { animation-delay: 0.4s; height: 15px; }
+
+        @keyframes wave {
+            0%, 100% { transform: scaleY(0.5); }
+            50% { transform: scaleY(1); }
+        }
+
+        .task-priority-high { border-right: 4px solid #ef4444; }
+        .task-priority-medium { border-right: 4px solid #f59e0b; }
+        .task-priority-low { border-right: 4px solid #10b981; }
+
+        .ai-suggestion {
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            border-left: 4px solid var(--accent-color);
+        }
+
+        [data-theme="dark"] .ai-suggestion {
+            background: linear-gradient(135deg, #374151 0%, #1f2937 100%);
+        }
+
+        .recording-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background-color: #ef4444;
+            border-radius: 50%;
+            margin-left: 8px;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .lang-en {
+            direction: ltr;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .lang-tr {
+            direction: ltr;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .toggle {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .toggle input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .toggle-slider {
+            background-color: var(--accent-color);
+        }
+
+        input:checked + .toggle-slider:before {
+            transform: translateX(26px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="gradient-bg text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <i class="fas fa-microphone-alt text-3xl"></i>
+                    <h1 class="text-2xl font-bold" id="appTitle">محضر الاجتماع الذكي</h1>
+                </div>
+                <div class="flex items-center gap-4">
+                    <select id="languageSelector" class="px-3 py-1 bg-white/20 text-white rounded-lg text-sm" onchange="changeLanguage()">
+                        <option value="ar">العربية</option>
+                        <option value="en">English</option>
+                        <option value="tr">Türkçe</option>
+                    </select>
+                    <button onclick="toggleDarkMode()" class="p-2 rounded-lg hover:bg-white/20 transition">
+                        <i class="fas fa-moon" id="darkModeIcon"></i>
+                    </button>
+                    <button onclick="showSettings()" class="p-2 rounded-lg hover:bg-white/20 transition">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Quick Actions -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+            <button onclick="startNewMeeting()" class="bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition-all hover:scale-105">
+                <i class="fas fa-plus-circle text-3xl text-purple-600 mb-3"></i>
+                <h3 class="font-bold text-gray-800" data-i18n="newMeeting">اجتماع جديد</h3>
+                <p class="text-sm text-gray-600 mt-1" data-i18n="newMeetingDesc">ابدأ اجتماعاً فورياً</p>
+            </button>
+            
+            <button onclick="loadTemplate()" class="bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition-all hover:scale-105">
+                <i class="fas fa-file-alt text-3xl text-blue-600 mb-3"></i>
+                <h3 class="font-bold text-gray-800" data-i18n="templates">قوالب جاهزة</h3>
+                <p class="text-sm text-gray-600 mt-1" data-i18n="templatesDesc">استخدم قوالب احترافية</p>
+            </button>
+            
+            <button onclick="toggleVoiceRecording()" id="voiceBtn" class="bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition-all hover:scale-105 relative">
+                <i class="fas fa-microphone text-3xl text-red-600 mb-3"></i>
+                <h3 class="font-bold text-gray-800" data-i18n="voiceRecording">تسجيل صوتي</h3>
+                <p class="text-sm text-gray-600 mt-1" data-i18n="voiceRecordingDesc">سجل وحوّل لنص</p>
+                <span id="recordingIndicator" class="recording-indicator hidden"></span>
+            </button>
+            
+            <button onclick="generateSummary()" class="bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition-all hover:scale-105">
+                <i class="fas fa-magic text-3xl text-yellow-600 mb-3"></i>
+                <h3 class="font-bold text-gray-800" data-i18n="aiSummary">ملخص ذكي</h3>
+                <p class="text-sm text-gray-600 mt-1" data-i18n="aiSummaryDesc">لخص المحضر تلقائياً</p>
+            </button>
+        </div>
+
+        <!-- Meeting Form -->
+        <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2" data-i18n="meetingTitle">عنوان الاجتماع</label>
+                    <input type="text" id="meetingTitle" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent" data-i18n-placeholder="meetingTitlePlaceholder" placeholder="مثال: اجتماع المراجعة الشهرية">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2" data-i18n="dateTime">التاريخ والوقت</label>
+                    <input type="datetime-local" id="meetingDateTime" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2" data-i18n="location">المكان</label>
+                    <input type="text" id="meetingLocation" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent" data-i18n-placeholder="locationPlaceholder" placeholder="غرفة الاجتماعات أ - أو عبر Zoom">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2" data-i18n="duration">المدة المتوقعة</label>
+                    <select id="meetingDuration" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent">
+                        <option value="30" data-i18n="30min">30 دقيقة</option>
+                        <option value="60" selected data-i18n="1hour">ساعة</option>
+                        <option value="90" data-i18n="1.5hours">ساعة ونصف</option>
+                        <option value="120" data-i18n="2hours">ساعتان</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Attendees -->
+            <div class="mt-6">
+                <label class="block text-sm font-medium text-gray-700 mb-2" data-i18n="attendees">الحضور</label>
+                <div class="flex gap-2 mb-3">
+                    <input type="text" id="attendeeInput" class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent" data-i18n-placeholder="addAttendee" placeholder="أضف اسم الحاضر">
+                    <button onclick="addAttendee()" class="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+                <div id="attendeesList" class="flex flex-wrap gap-2"></div>
+            </div>
+            
+            <!-- Agenda -->
+            <div class="mt-6">
+                <label class="block text-sm font-medium text-gray-700 mb-2" data-i18n="agenda">جدول الأعمال</label>
+                <textarea id="agenda" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent" data-i18n-placeholder="agendaPlaceholder" placeholder="1. مراجعة التقدم الحالي&#10;2. مناقشة التحديات&#10;3. تحديد الخطوات التالية"></textarea>
+            </div>
+        </div>
+
+        <!-- Meeting Notes Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Notes Area -->
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-xl font-bold text-gray-800" data-i18n="meetingNotes">ملاحظات الاجتماع</h2>
+                        <div class="flex gap-2">
+                            <button onclick="insertTimestamp()" class="px-3 py-1 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition text-sm">
+                                <i class="fas fa-clock"></i> <span data-i18n="time">وقت</span>
+                            </button>
+                            <button onclick="insertHighlight()" class="px-3 py-1 bg-yellow-100 text-yellow-700 rounded-lg hover:bg-yellow-200 transition text-sm">
+                                <i class="fas fa-highlighter"></i> <span data-i18n="highlight">تمييز</span>
+                            </button>
+                            <button onclick="insertActionItem()" class="px-3 py-1 bg-green-100 text-green-700 rounded-lg hover:bg-green-200 transition text-sm">
+                                <i class="fas fa-tasks"></i> <span data-i18n="task">مهمة</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="voiceWave" class="voice-wave hidden mb-4">
+                        <div class="voice-bar"></div>
+                        <div class="voice-bar"></div>
+                        <div class="voice-bar"></div>
+                        <div class="voice-bar"></div>
+                        <div class="voice-bar"></div>
+                    </div>
+                    
+                    <div id="voiceStatus" class="text-center text-sm text-gray-500 mb-4 hidden">
+                        <i class="fas fa-microphone-alt text-red-500"></i>
+                        <span id="voiceStatusText" data-i18n="recording">جاري التسجيل الصوتي...</span>
+                    </div>
+                    
+                    <div id="notesEditor" contenteditable="true" class="min-h-[400px] p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent" data-i18n-placeholder="notesPlaceholder" placeholder="ابدأ بكتابة ملاحظات الاجتماع هنا..."></div>
+                    
+                    <!-- AI Suggestions -->
+                    <div id="aiSuggestions" class="mt-4 hidden">
+                        <h3 class="text-sm font-medium text-gray-700 mb-2">
+                            <i class="fas fa-lightbulb text-yellow-500"></i> <span data-i18n="aiSuggestions">اقتراحات الذكاء الاصطناعي</span>
+                        </h3>
+                        <div id="suggestionsList" class="space-y-2"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sidebar -->
+            <div class="space-y-6">
+                <!-- Action Items -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4">
+                        <i class="fas fa-clipboard-list text-purple-600"></i> <span data-i18n="actionItems">المهام المطلوبة</span>
+                    </h3>
+                    <div class="mb-3">
+                        <div class="flex gap-2">
+                            <input type="text" id="taskInput" class="flex-1 px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-purple-600 focus:border-transparent" data-i18n-placeholder="addTask" placeholder="أضف مهمة جديدة">
+                            <select id="taskPriority" class="px-2 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-purple-600 focus:border-transparent">
+                                <option value="low" data-i18n="low">منخفض</option>
+                                <option value="medium" selected data-i18n="medium">متوسط</option>
+                                <option value="high" data-i18n="high">عالي</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="tasksList" class="space-y-2 max-h-64 overflow-y-auto"></div>
+                </div>
+                
+                <!-- Timer -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4">
+                        <i class="fas fa-stopwatch text-blue-600"></i> <span data-i18n="timer">مؤقت الاجتماع</span>
+                    </h3>
+                    <div class="text-center">
+                        <div id="timerDisplay" class="text-3xl font-bold text-gray-800 mb-4">00:00:00</div>
+                        <div class="flex gap-2 justify-center">
+                            <button onclick="startTimer()" class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition">
+                                <i class="fas fa-play"></i>
+                            </button>
+                            <button onclick="pauseTimer()" class="px-4 py-2 bg-yellow-600 text-white rounded-lg hover:bg-yellow-700 transition">
+                                <i class="fas fa-pause"></i>
+                            </button>
+                            <button onclick="resetTimer()" class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition">
+                                <i class="fas fa-stop"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Quick Stats -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4">
+                        <i class="fas fa-chart-bar text-green-600"></i> <span data-i18n="quickStats">إحصائيات سريعة</span>
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-600" data-i18n="wordCount">عدد الكلمات</span>
+                            <span id="wordCount" class="font-bold text-gray-800">0</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-600" data-i18n="totalTasks">المهام المطلوبة</span>
+                            <span id="taskCount" class="font-bold text-gray-800">0</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-600" data-i18n="completedTasks">المهام المكتملة</span>
+                            <span id="completedTasks" class="font-bold text-gray-800">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Export Options -->
+        <div class="mt-8 bg-white rounded-xl shadow-lg p-6">
+            <h3 class="text-lg font-bold text-gray-800 mb-4" data-i18n="exportShare">تصدير ومشاركة</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <button onclick="exportToPDF()" class="flex flex-col items-center p-4 border border-gray-300 rounded-lg hover:border-purple-600 hover:bg-purple-50 transition">
+                    <i class="fas fa-file-pdf text-2xl text-red-600 mb-2"></i>
+                    <span class="text-sm">PDF</span>
+                </button>
+                <button onclick="exportToWord()" class="flex flex-col items-center p-4 border border-gray-300 rounded-lg hover:border-purple-600 hover:bg-purple-50 transition">
+                    <i class="fas fa-file-word text-2xl text-blue-600 mb-2"></i>
+                    <span class="text-sm">Word</span>
+                </button>
+                <button onclick="shareViaEmail()" class="flex flex-col items-center p-4 border border-gray-300 rounded-lg hover:border-purple-600 hover:bg-purple-50 transition">
+                    <i class="fas fa-envelope text-2xl text-green-600 mb-2"></i>
+                    <span class="text-sm" data-i18n="email">بريد إلكتروني</span>
+                </button>
+                <button onclick="generateShareLink()" class="flex flex-col items-center p-4 border border-gray-300 rounded-lg hover:border-purple-600 hover:bg-purple-50 transition">
+                    <i class="fas fa-link text-2xl text-purple-600 mb-2"></i>
+                    <span class="text-sm" data-i18n="shareLink">رابط مشاركة</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Templates Modal -->
+    <div id="templatesModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-2xl max-w-2xl w-full max-h-[80vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-2xl font-bold text-gray-800" data-i18n="chooseTemplate">اختر قالباً</h2>
+                    <button onclick="closeTemplatesModal()" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <div class="grid gap-4">
+                    <div class="border border-gray-200 rounded-lg p-4 hover:border-purple-600 cursor-pointer transition" onclick="loadTemplateContent('board')">
+                        <h3 class="font-bold text-lg mb-2" data-i18n="boardMeeting">اجتماع مجلس الإدارة</h3>
+                        <p class="text-sm text-gray-600" data-i18n="boardMeetingDesc">قالب متكامل لاجتماعات مجلس الإدارة مع جميع البنود القياسية</p>
+                    </div>
+                    
+                    <div class="border border-gray-200 rounded-lg p-4 hover:border-purple-600 cursor-pointer transition" onclick="loadTemplateContent('project')">
+                        <h3 class="font-bold text-lg mb-2" data-i18n="projectMeeting">اجتماع مشروع</h3>
+                        <p class="text-sm text-gray-600" data-i18n="projectMeetingDesc">قالب متخصص لمتابعة تقدم المشاريع وتحديد المهام</p>
+                    </div>
+                    
+                    <div class="border border-gray-200 rounded-lg p-4 hover:border-purple-600 cursor-pointer transition" onclick="loadTemplateContent('team')">
+                        <h3 class="font-bold text-lg mb-2" data-i18n="teamMeeting">اجتماع فريق</h3>
+                        <p class="text-sm text-gray-600" data-i18n="teamMeetingDesc">قالب للاجتماعات اليومية أو الأسبوعية للفرق</p>
+                    </div>
+                    
+                    <div class="border border-gray-200 rounded-lg p-4 hover:border-purple-600 cursor-pointer transition" onclick="loadTemplateContent('client')">
+                        <h3 class="font-bold text-lg mb-2" data-i18n="clientMeeting">اجتماع عميل</h3>
+                        <p class="text-sm text-gray-600" data-i18n="clientMeetingDesc">قالب للاجتماعات مع العملاء وتقديم العروض</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-2xl max-w-md w-full">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-2xl font-bold text-gray-800" data-i18n="settings">الإعدادات</h2>
+                    <button onclick="closeSettingsModal()" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="flex items-center justify-between">
+                            <span class="text-gray-700" data-i18n="autoSave">الحفظ التلقائي</span>
+                            <label class="toggle">
+                                <input type="checkbox" id="autoSave" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </label>
+                    </div>
+                    
+                    <div>
+                        <label class="flex items-center justify-between">
+                            <span class="text-gray-700" data-i18n="aiSuggestionsToggle">اقتراحات الذكاء الاصطناعي</span>
+                            <label class="toggle">
+                                <input type="checkbox" id="aiSuggestions" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </label>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 mb-2" data-i18n="speechLanguage">لغة التحويل الصوتي</label>
+                        <select id="speechLanguage" class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                            <option value="ar-SA" data-i18n="arabic">العربية</option>
+                            <option value="en-US" data-i18n="english">الإنجليزية</option>
+                            <option value="tr-TR" data-i18n="turkish">التركية</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 mb-2" data-i18n="defaultFormat">التنسيق الافتراضي</label>
+                        <select class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                            <option data-i18n="rtlFormat">عربي من اليمين لليسار</option>
+                            <option data-i18n="ltrFormat">إنجليزي من اليسار لليمين</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button onclick="saveSettings()" class="w-full mt-6 px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition" data-i18n="saveSettings">
+                    حفظ الإعدادات
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Toast -->
+    <div id="toast" class="fixed bottom-4 left-4 bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg hidden slide-in">
+        <i class="fas fa-check-circle ml-2"></i>
+        <span id="toastMessage" data-i18n="savedSuccessfully">تم الحفظ بنجاح!</span>
+    </div>
+
+    <script>
+        // Translations
+        const translations = {
+            ar: {
+                appTitle: "محضر الاجتماع الذكي",
+                newMeeting: "اجتماع جديد",
+                newMeetingDesc: "ابدأ اجتماعاً فورياً",
+                templates: "قوالب جاهزة",
+                templatesDesc: "استخدم قوالب احترافية",
+                voiceRecording: "تسجيل صوتي",
+                voiceRecordingDesc: "سجل وحوّل لنص",
+                aiSummary: "ملخص ذكي",
+                aiSummaryDesc: "لخص المحضر تلقائياً",
+                meetingTitle: "عنوان الاجتماع",
+                meetingTitlePlaceholder: "مثال: اجتماع المراجعة الشهرية",
+                dateTime: "التاريخ والوقت",
+                location: "المكان",
+                locationPlaceholder: "غرفة الاجتماعات أ - أو عبر Zoom",
+                duration: "المدة المتوقعة",
+                "30min": "30 دقيقة",
+                "1hour": "ساعة",
+                "1.5hours": "ساعة ونصف",
+                "2hours": "ساعتان",
+                attendees: "الحضور",
+                addAttendee: "أضف اسم الحاضر",
+                agenda: "جدول الأعمال",
+                agendaPlaceholder: "1. مراجعة التقدم الحالي\n2. مناقشة التحديات\n3. تحديد الخطوات التالية",
+                meetingNotes: "ملاحظات الاجتماع",
+                time: "وقت",
+                highlight: "تمييز",
+                task: "مهمة",
+                recording: "جاري التسجيل الصوتي...",
+                notesPlaceholder: "ابدأ بكتابة ملاحظات الاجتماع هنا...",
+                aiSuggestions: "اقتراحات الذكاء الاصطناعي",
+                actionItems: "المهام المطلوبة",
+                addTask: "أضف مهمة جديدة",
+                low: "منخفض",
+                medium: "متوسط",
+                high: "عالي",
+                timer: "مؤقت الاجتماع",
+                quickStats: "إحصائيات سريعة",
+                wordCount: "عدد الكلمات",
+                totalTasks: "المهام المطلوبة",
+                completedTasks: "المهام المكتملة",
+                exportShare: "تصدير ومشاركة",
+                email: "بريد إلكتروني",
+                shareLink: "رابط مشاركة",
+                chooseTemplate: "اختر قالباً",
+                boardMeeting: "اجتماع مجلس الإدارة",
+                boardMeetingDesc: "قالب متكامل لاجتماعات مجلس الإدارة مع جميع البنود القياسية",
+                projectMeeting: "اجتماع مشروع",
+                projectMeetingDesc: "قالب متخصص لمتابعة تقدم المشاريع وتحديد المهام",
+                teamMeeting: "اجتماع فريق",
+                teamMeetingDesc: "قالب للاجتماعات اليومية أو الأسبوعية للفرق",
+                clientMeeting: "اجتماع عميل",
+                clientMeetingDesc: "قالب للاجتماعات مع العملاء وتقديم العروض",
+                settings: "الإعدادات",
+                autoSave: "الحفظ التلقائي",
+                aiSuggestionsToggle: "اقتراحات الذكاء الاصطناعي",
+                speechLanguage: "لغة التحويل الصوتي",
+                arabic: "العربية",
+                english: "الإنجليزية",
+                turkish: "التركية",
+                defaultFormat: "التنسيق الافتراضي",
+                rtlFormat: "عربي من اليمين لليسار",
+                ltrFormat: "إنجليزي من اليسار لليمين",
+                saveSettings: "حفظ الإعدادات",
+                savedSuccessfully: "تم الحفظ بنجاح!",
+                attendeeAdded: "تمت إضافة الحاضر بنجاح",
+                taskAdded: "تمت إضافة المهمة بنجاح",
+                recordingStarted: "بدأ التسجيل الصوتي",
+                recordingStopped: "تم إيقاف التسجيل الصوتي",
+                templateLoaded: "تم تحميل القالب بنجاح",
+                settingsSaved: "تم حفظ الإعدادات",
+                newMeetingConfirm: "هل تريد بدء اجتماع جديد؟ سيتم حفظ الاجتماع الحالي تلقائياً.",
+                darkModeChanged: "تم تغيير وضع العرض",
+                linkCopied: "تم نسخ الرابط إلى الحافظة",
+                shareLinkCreated: "تم إنشاء رابط المشاركة",
+                preparingPDF: "جاري تحضير ملف PDF...",
+                preparingWord: "جاري تحضير ملف Word...",
+                exportedSuccessfully: "تم تصدير الملف بنجاح",
+                writeMoreForSummary: "اكتب المزيد من الملاحظات لتوليد ملخص"
+            },
+            en: {
+                appTitle: "Smart Meeting Minutes",
+                newMeeting: "New Meeting",
+                newMeetingDesc: "Start an instant meeting",
+                templates: "Ready Templates",
+                templatesDesc: "Use professional templates",
+                voiceRecording: "Voice Recording",
+                voiceRecordingDesc: "Record and convert to text",
+                aiSummary: "AI Summary",
+                aiSummaryDesc: "Auto-generate meeting summary",
+                meetingTitle: "Meeting Title",
+                meetingTitlePlaceholder: "Example: Monthly Review Meeting",
+                dateTime: "Date & Time",
+                location: "Location",
+                locationPlaceholder: "Meeting Room A - or via Zoom",
+                duration: "Expected Duration",
+                "30min": "30 minutes",
+                "1hour": "1 hour",
+                "1.5hours": "1.5 hours",
+                "2hours": "2 hours",
+                attendees: "Attendees",
+                addAttendee: "Add attendee name",
+                agenda: "Agenda",
+                agendaPlaceholder: "1. Review current progress\n2. Discuss challenges\n3. Define next steps",
+                meetingNotes: "Meeting Notes",
+                time: "Time",
+                highlight: "Highlight",
+                task: "Task",
+                recording: "Voice recording in progress...",
+                notesPlaceholder: "Start writing your meeting notes here...",
+                aiSuggestions: "AI Suggestions",
+                actionItems: "Action Items",
+                addTask: "Add new task",
+                low: "Low",
+                medium: "Medium",
+                high: "High",
+                timer: "Meeting Timer",
+                quickStats: "Quick Stats",
+                wordCount: "Word Count",
+                totalTasks: "Total Tasks",
+                completedTasks: "Completed Tasks",
+                exportShare: "Export & Share",
+                email: "Email",
+                shareLink: "Share Link",
+                chooseTemplate: "Choose Template",
+                boardMeeting: "Board Meeting",
+                boardMeetingDesc: "Complete template for board meetings with all standard items",
+                projectMeeting: "Project Meeting",
+                projectMeetingDesc: "Specialized template for project progress tracking and task assignment",
+                teamMeeting: "Team Meeting",
+                teamMeetingDesc: "Template for daily or weekly team meetings",
+                clientMeeting: "Client Meeting",
+                clientMeetingDesc: "Template for client meetings and presentations",
+                settings: "Settings",
+                autoSave: "Auto Save",
+                aiSuggestionsToggle: "AI Suggestions",
+                speechLanguage: "Speech Language",
+                arabic: "Arabic",
+                english: "English",
+                turkish: "Turkish",
+                defaultFormat: "Default Format",
+                rtlFormat: "Arabic RTL",
+                ltrFormat: "English LTR",
+                saveSettings: "Save Settings",
+                savedSuccessfully: "Saved successfully!",
+                attendeeAdded: "Attendee added successfully",
+                taskAdded: "Task added successfully",
+                recordingStarted: "Voice recording started",
+                recordingStopped: "Voice recording stopped",
+                templateLoaded: "Template loaded successfully",
+                settingsSaved: "Settings saved successfully",
+                newMeetingConfirm: "Do you want to start a new meeting? Current meeting will be auto-saved.",
+                darkModeChanged: "Display mode changed",
+                linkCopied: "Link copied to clipboard",
+                shareLinkCreated: "Share link created",
+                preparingPDF: "Preparing PDF file...",
+                preparingWord: "Preparing Word file...",
+                exportedSuccessfully: "File exported successfully",
+                writeMoreForSummary: "Write more notes to generate summary"
+            },
+            tr: {
+                appTitle: "Akıllı Toplantı Tutanağı",
+                newMeeting: "Yeni Toplantı",
+                newMeetingDesc: "Anında toplantı başlat",
+                templates: "Hazır Şablonlar",
+                templatesDesc: "Profesyonel şablonlar kullan",
+                voiceRecording: "Sesli Kayıt",
+                voiceRecordingDesc: "Kaydet ve metne dönüştür",
+                aiSummary: "AI Özet",
+                aiSummaryDesc: "Toplantı özetini otomatik oluştur",
+                meetingTitle: "Toplantı Başlığı",
+                meetingTitlePlaceholder: "Örnek: Aylık Değerlendirme Toplantısı",
+                dateTime: "Tarih & Saat",
+                location: "Konum",
+                locationPlaceholder: "Toplantı Odası A - veya Zoom üzerinden",
+                duration: "Beklenen Süre",
+                "30min": "30 dakika",
+                "1hour": "1 saat",
+                "1.5hours": "1.5 saat",
+                "2hours": "2 saat",
+                attendees: "Katılımcılar",
+                addAttendee: "Katılımcı adı ekle",
+                agenda: "Gündem",
+                agendaPlaceholder: "1. Mevcut ilerlemeyi gözden geçirme\n2. Zorlukları tartışma\n3. Sonraki adımları belirleme",
+                meetingNotes: "Toplantı Notları",
+                time: "Zaman",
+                highlight: "Vurgula",
+                task: "Görev",
+                recording: "Ses kaydı devam ediyor...",
+                notesPlaceholder: "Toplantı notlarınızı buraya yazmaya başlayın...",
+                aiSuggestions: "AI Önerileri",
+                actionItems: "Eylem Öğeleri",
+                addTask: "Yeni görev ekle",
+                low: "Düşük",
+                medium: "Orta",
+                high: "Yüksek",
+                timer: "Toplantı Zamanlayıcı",
+                quickStats: "Hızlı İstatistikler",
+                wordCount: "Kelime Sayısı",
+                totalTasks: "Toplam Görevler",
+                completedTasks: "Tamamlanan Görevler",
+                exportShare: "Dışa Aktar & Paylaş",
+                email: "E-posta",
+                shareLink: "Paylaşım Linki",
+                chooseTemplate: "Şablon Seç",
+                boardMeeting: "Yönetim Kurulu Toplantısı",
+                boardMeetingDesc: "Tüm standart maddelerle yönetim kurulu toplantıları için tam şablon",
+                projectMeeting: "Proje Toplantısı",
+                projectMeetingDesc: "Proje ilerleme takibi ve görev ataması için uzmanlaşmış şablon",
+                teamMeeting: "Takım Toplantısı",
+                teamMeetingDesc: "Günlük veya haftalık takım toplantıları için şablon",
+                clientMeeting: "Müşteri Toplantısı",
+                clientMeetingDesc: "Müşteri toplantıları ve sunumlar için şablon",
+                settings: "Ayarlar",
+                autoSave: "Otomatik Kaydet",
+                aiSuggestionsToggle: "AI Önerileri",
+                speechLanguage: "Konuşma Dili",
+                arabic: "Arapça",
+                english: "İngilizce",
+                turkish: "Türkçe",
+                defaultFormat: "Varsayılan Format",
+                rtlFormat: "Arapça Sağdan Sola",
+                ltrFormat: "İngilizce Soldan Sağa",
+                saveSettings: "Ayarları Kaydet",
+                savedSuccessfully: "Başarıyla kaydedildi!",
+                attendeeAdded: "Katılımcı başarıyla eklendi",
+                taskAdded: "Görev başarıyla eklendi",
+                recordingStarted: "Ses kaydı başlatıldı",
+                recordingStopped: "Ses kaydı durduruldu",
+                templateLoaded: "Şablon başarıyla yüklendi",
+                settingsSaved: "Ayarlar başarıyla kaydedildi",
+                newMeetingConfirm: "Yeni toplantı başlatmak istiyor musunuz? Mevcut toplantı otomatik kaydedilecek.",
+                darkModeChanged: "Görünüm modu değiştirildi",
+                linkCopied: "Link panoya kopyalandı",
+                shareLinkCreated: "Paylaşım linki oluşturuldu",
+                preparingPDF: "PDF dosyası hazırlanıyor...",
+                preparingWord: "Word dosyası hazırlanıyor...",
+                exportedSuccessfully: "Dosya başarıyla dışa aktarıldı",
+                writeMoreForSummary: "Özet oluşturmak için daha fazla not yazın"
+            }
+        };
+
+        // Global Variables
+        let currentLang = 'ar';
+        let isRecording = false;
+        let timerInterval = null;
+        let timerSeconds = 0;
+        let attendees = [];
+        let tasks = [];
+        let autoSaveInterval = null;
+        let recognition = null;
+        let simulationInterval = null;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set current date/time
+            const now = new Date();
+            document.getElementById('meetingDateTime').value = now.toISOString().slice(0, 16);
+            
+            // Load saved language and theme
+            loadUserPreferences();
+            
+            // Start auto-save
+            startAutoSave();
+            
+            // Add event listeners
+            document.getElementById('notesEditor').addEventListener('input', updateWordCount);
+            document.getElementById('taskInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    addTask();
+                }
+            });
+            document.getElementById('attendeeInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    addAttendee();
+                }
+            });
+            
+            // Load saved data
+            loadSavedData();
+            
+            // Check for speech recognition support
+            checkSpeechSupport();
+        });
+
+        // Language Functions
+        function changeLanguage() {
+            const selector = document.getElementById('languageSelector');
+            currentLang = selector.value;
+            
+            // Save language preference
+            localStorage.setItem('language', currentLang);
+            
+            // Update document direction and font
+            if (currentLang === 'ar') {
+                document.documentElement.dir = 'rtl';
+                document.body.className = '';
+            } else {
+                document.documentElement.dir = 'ltr';
+                document.body.className = `lang-${currentLang}`;
+            }
+            
+            // Update all translatable elements
+            updateTranslations();
+            
+            // Update placeholders
+            updatePlaceholders();
+            
+            // Update select options
+            updateSelectOptions();
+        }
+
+        function updateTranslations() {
+            const elements = document.querySelectorAll('[data-i18n]');
+            elements.forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[currentLang] && translations[currentLang][key]) {
+                    element.textContent = translations[currentLang][key];
+                }
+            });
+        }
+
+        function updatePlaceholders() {
+            const elements = document.querySelectorAll('[data-i18n-placeholder]');
+            elements.forEach(element => {
+                const key = element.getAttribute('data-i18n-placeholder');
+                if (translations[currentLang] && translations[currentLang][key]) {
+                    element.placeholder = translations[currentLang][key];
+                }
+            });
+        }
+
+        function updateSelectOptions() {
+            const selects = document.querySelectorAll('select[data-i18n] option');
+            selects.forEach(option => {
+                const key = option.getAttribute('data-i18n');
+                if (translations[currentLang] && translations[currentLang][key]) {
+                    option.textContent = translations[currentLang][key];
+                }
+            });
+        }
+
+        // Dark Mode Functions
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            
+            // Update icon
+            const icon = document.getElementById('darkModeIcon');
+            icon.className = newTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+            
+            showToast(translations[currentLang].darkModeChanged);
+        }
+
+        function loadUserPreferences() {
+            // Load language
+            const savedLang = localStorage.getItem('language');
+            if (savedLang && ['ar', 'en', 'tr'].includes(savedLang)) {
+                currentLang = savedLang;
+                document.getElementById('languageSelector').value = savedLang;
+                changeLanguage();
+            }
+            
+            // Load theme
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme) {
+                document.documentElement.setAttribute('data-theme', savedTheme);
+                const icon = document.getElementById('darkModeIcon');
+                icon.className = savedTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+            }
+        }
+
+        // Check Speech Recognition Support
+        function checkSpeechSupport() {
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                console.log('Speech recognition supported');
+            } else {
+                console.log('Speech recognition not supported, will use simulation');
+            }
+        }
+
+        // Timer Functions
+        function startTimer() {
+            if (!timerInterval) {
+                timerInterval = setInterval(updateTimer, 1000);
+            }
+        }
+
+        function pauseTimer() {
+            clearInterval(timerInterval);
+            timerInterval = null;
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            timerSeconds = 0;
+            updateTimerDisplay();
+        }
+
+        function updateTimer() {
+            timerSeconds++;
+            updateTimerDisplay();
+        }
+
+        function updateTimerDisplay() {
+            const hours = Math.floor(timerSeconds / 3600);
+            const minutes = Math.floor((timerSeconds % 3600) / 60);
+            const seconds = timerSeconds % 60;
+            
+            document.getElementById('timerDisplay').textContent = 
+                `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        // Voice Recording Functions
+        function toggleVoiceRecording() {
+            if (!isRecording) {
+                startVoiceRecording();
+            } else {
+                stopVoiceRecording();
+            }
+        }
+
+        function startVoiceRecording() {
+            isRecording = true;
+            const voiceBtn = document.getElementById('voiceBtn');
+            const voiceWave = document.getElementById('voiceWave');
+            const voiceStatus = document.getElementById('voiceStatus');
+            const recordingIndicator = document.getElementById('recordingIndicator');
+            
+            voiceBtn.classList.add('pulse-animation', 'bg-red-100');
+            voiceWave.classList.remove('hidden');
+            voiceStatus.classList.remove('hidden');
+            recordingIndicator.classList.remove('hidden');
+            
+            // Get selected language
+            const language = document.getElementById('speechLanguage')?.value || 'ar-SA';
+            
+            // Try to use real speech recognition
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                startRealSpeechRecognition(language);
+            } else {
+                // Fallback to simulation
+                startSimulation();
+            }
+        }
+
+        function stopVoiceRecording() {
+            isRecording = false;
+            const voiceBtn = document.getElementById('voiceBtn');
+            const voiceWave = document.getElementById('voiceWave');
+            const voiceStatus = document.getElementById('voiceStatus');
+            const recordingIndicator = document.getElementById('recordingIndicator');
+            
+            voiceBtn.classList.remove('pulse-animation', 'bg-red-100');
+            voiceWave.classList.add('hidden');
+            voiceStatus.classList.add('hidden');
+            recordingIndicator.classList.add('hidden');
+            
+            // Stop real speech recognition if active
+            if (recognition) {
+                recognition.stop();
+                recognition = null;
+            }
+            
+            // Stop simulation if active
+            if (simulationInterval) {
+                clearInterval(simulationInterval);
+                simulationInterval = null;
+            }
+            
+            showToast(translations[currentLang].recordingStopped);
+        }
+
+        function startRealSpeechRecognition(language) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            recognition = new SpeechRecognition();
+            
+            recognition.lang = language;
+            recognition.continuous = true;
+            recognition.interimResults = true;
+            recognition.maxAlternatives = 1;
+            
+            let finalTranscript = '';
+            
+            recognition.onresult = function(event) {
+                let interimTranscript = '';
+                
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    const transcript = event.results[i][0].transcript;
+                    if (event.results[i].isFinal) {
+                        finalTranscript += transcript + ' ';
+                    } else {
+                        interimTranscript += transcript;
+                    }
+                }
+                
+                // Update status text
+                const statusText = document.getElementById('voiceStatusText');
+                statusText.textContent = interimTranscript ? 
+                    translations[currentLang].recording : 
+                    translations[currentLang].recording;
+                
+                // Add final transcript to editor
+                if (finalTranscript) {
+                    addTranscriptToEditor(finalTranscript.trim());
+                    finalTranscript = ''; // Reset after adding
+                }
+            };
+            
+            recognition.onerror = function(event) {
+                console.error('Speech recognition error:', event.error);
+                let errorMessage = 'Speech recognition error';
+                
+                switch(event.error) {
+                    case 'no-speech':
+                        errorMessage = currentLang === 'ar' ? 'لم يتم اكتشاف أي كلام' :
+                                     currentLang === 'tr' ? 'Herhangi bir konuşma algılanamadı' :
+                                     'No speech detected';
+                        break;
+                    case 'audio-capture':
+                        errorMessage = currentLang === 'ar' ? 'مشكلة في جهاز الميكروفون' :
+                                     currentLang === 'tr' ? 'Mikrofon cihazında sorun' :
+                                     'Microphone device issue';
+                        break;
+                    case 'not-allowed':
+                        errorMessage = currentLang === 'ar' ? 'تم رفض الإذن للميكروفون' :
+                                     currentLang === 'tr' ? 'Mikrofon izni reddedildi' :
+                                     'Microphone permission denied';
+                        break;
+                    case 'network':
+                        errorMessage = currentLang === 'ar' ? 'مشكلة في الاتصال بالشبكة' :
+                                     currentLang === 'tr' ? 'Ağ bağlantı sorunu' :
+                                     'Network connection issue';
+                        break;
+                }
+                
+                showToast(errorMessage);
+                
+                // Stop recording on error
+                if (event.error !== 'no-speech') {
+                    stopVoiceRecording();
+                }
+            };
+            
+            recognition.onend = function() {
+                if (isRecording) {
+                    // Restart if still recording
+                    try {
+                        recognition.start();
+                    } catch (e) {
+                        console.error('Error restarting recognition:', e);
+                        stopVoiceRecording();
+                    }
+                }
+            };
+            
+            try {
+                recognition.start();
+                showToast(translations[currentLang].recordingStarted);
+            } catch (e) {
+                console.error('Error starting recognition:', e);
+                showToast('Cannot start voice recording');
+                stopVoiceRecording();
+            }
+        }
+
+        function startSimulation() {
+            const phrases = {
+                ar: [
+                    "نبدأ الاجتماع بمراجعة التقدم الحالي",
+                    "المشروع يتقدم بشكل جيد",
+                    "نحتاج إلى حل مشكلة التأخير في التسليم",
+                    "المهمة الأولى: إعداد التقرير الأسبوعي",
+                    "المهمة الثانية: التواصل مع العميل",
+                    "الاجتماع القادم يوم الثلاثاء",
+                    "شكراً للجميع على الحضور",
+                    "تم الاتفاق على زيادة الميزانية",
+                    "الفرق ستعمل على تحسين الجودة",
+                    "التسليم النهائي بعد أسبوعين"
+                ],
+                en: [
+                    "Let's start the meeting by reviewing current progress",
+                    "The project is progressing well",
+                    "We need to solve the delivery delay problem",
+                    "First task: prepare the weekly report",
+                    "Second task: communicate with the client",
+                    "Next meeting is on Tuesday",
+                    "Thank you all for attending",
+                    "Agreed to increase the budget",
+                    "Teams will work on improving quality",
+                    "Final delivery in two weeks"
+                ],
+                tr: [
+                    "Toplantıya mevcut ilerlemeyi gözden geçirerek başlayalım",
+                    "Proje iyi ilerliyor",
+                    "Teslimat gecikmesi sorununu çözmeliyiz",
+                    "İlk görev: haftalık raporu hazırlamak",
+                    "İkinci görev: müşteri ile iletişim kurmak",
+                    "Sonraki toplantı Salı günü",
+                    "Katıldığınız için hepinize teşekkürler",
+                    "Bütçenin artırılması konusunda anlaşıldı",
+                    "Ekipler kalite iyileştirmesi üzerinde çalışacak",
+                    "Final teslimat iki hafta içinde"
+                ]
+            };
+            
+            const currentPhrases = phrases[currentLang] || phrases.ar;
+            
+            simulationInterval = setInterval(() => {
+                if (isRecording) {
+                    const randomPhrase = currentPhrases[Math.floor(Math.random() * currentPhrases.length)];
+                    addTranscriptToEditor(randomPhrase);
+                }
+            }, 4000 + Math.random() * 3000); // Random interval between 4-7 seconds
+            
+            showToast(translations[currentLang].recordingStarted + ' (Simulation)');
+        }
+
+        function addTranscriptToEditor(transcript) {
+            const editor = document.getElementById('notesEditor');
+            const timestamp = `[${new Date().toLocaleTimeString(currentLang === 'ar' ? 'ar-SA' : currentLang === 'tr' ? 'tr-TR' : 'en-US')}] `;
+            
+            // Create a new paragraph with timestamp and transcript
+            const paragraph = document.createElement('p');
+            paragraph.className = 'mb-2';
+            paragraph.innerHTML = `<span class="text-gray-500 text-sm">${timestamp}</span>${transcript}`;
+            
+            // Append to editor
+            editor.appendChild(paragraph);
+            
+            // Scroll to bottom
+            editor.scrollTop = editor.scrollHeight;
+            
+            // Update word count
+            updateWordCount();
+        }
+
+        // Attendees Management
+        function addAttendee() {
+            const input = document.getElementById('attendeeInput');
+            const name = input.value.trim();
+            
+            if (name && !attendees.includes(name)) {
+                attendees.push(name);
+                updateAttendeesList();
+                input.value = '';
+                showToast(translations[currentLang].attendeeAdded);
+            }
+        }
+
+        function removeAttendee(name) {
+            attendees = attendees.filter(a => a !== name);
+            updateAttendeesList();
+        }
+
+        function updateAttendeesList() {
+            const list = document.getElementById('attendeesList');
+            list.innerHTML = attendees.map(name => `
+                <span class="inline-flex items-center gap-2 px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm">
+                    ${name}
+                    <button onclick="removeAttendee('${name}')" class="hover:text-purple-900">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </span>
+            `).join('');
+        }
+
+        // Tasks Management
+        function addTask() {
+            const input = document.getElementById('taskInput');
+            const priority = document.getElementById('taskPriority').value;
+            const text = input.value.trim();
+            
+            if (text) {
+                const task = {
+                    id: Date.now(),
+                    text: text,
+                    priority: priority,
+                    completed: false,
+                    createdAt: new Date()
+                };
+                
+                tasks.push(task);
+                updateTasksList();
+                updateTaskStats();
+                input.value = '';
+                showToast(translations[currentLang].taskAdded);
+            }
+        }
+
+        function toggleTask(id) {
+            const task = tasks.find(t => t.id === id);
+            if (task) {
+                task.completed = !task.completed;
+                updateTasksList();
+                updateTaskStats();
+            }
+        }
+
+        function removeTask(id) {
+            tasks = tasks.filter(t => t.id !== id);
+            updateTasksList();
+            updateTaskStats();
+        }
+
+        function updateTasksList() {
+            const list = document.getElementById('tasksList');
+            list.innerHTML = tasks.map(task => `
+                <div class="flex items-center gap-2 p-2 border border-gray-200 rounded-lg task-priority-${task.priority} ${task.completed ? 'opacity-50' : ''}">
+                    <input type="checkbox" ${task.completed ? 'checked' : ''} onchange="toggleTask(${task.id})" class="w-4 h-4">
+                    <span class="flex-1 text-sm ${task.completed ? 'line-through' : ''}">${task.text}</span>
+                    <button onclick="removeTask(${task.id})" class="text-red-500 hover:text-red-700">
+                        <i class="fas fa-trash text-xs"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function updateTaskStats() {
+            document.getElementById('taskCount').textContent = tasks.length;
+            document.getElementById('completedTasks').textContent = tasks.filter(t => t.completed).length;
+        }
+
+        // Editor Functions
+        function insertTimestamp() {
+            const editor = document.getElementById('notesEditor');
+            const timestamp = `[${new Date().toLocaleTimeString(currentLang === 'ar' ? 'ar-SA' : currentLang === 'tr' ? 'tr-TR' : 'en-US')}] `;
+            insertAtCursor(editor, timestamp);
+        }
+
+        function insertHighlight() {
+            const selection = window.getSelection();
+            if (selection.toString()) {
+                const range = selection.getRangeAt(0);
+                const span = document.createElement('span');
+                span.className = 'highlight';
+                range.surroundContents(span);
+            }
+        }
+
+        function insertActionItem() {
+            const editor = document.getElementById('notesEditor');
+            const actionItem = currentLang === 'ar' ? '\n📋 [مهمة]: ' :
+                              currentLang === 'tr' ? '\n📋 [Görev]: ' :
+                              '\n📋 [Task]: ';
+            insertAtCursor(editor, actionItem);
+        }
+
+        function insertAtCursor(editor, text) {
+            const selection = window.getSelection();
+            if (selection.rangeCount) {
+                const range = selection.getRangeAt(0);
+                range.deleteContents();
+                const textNode = document.createTextNode(text);
+                range.insertNode(textNode);
+                range.collapse(false);
+                selection.removeAllRanges();
+                selection.addRange(range);
+            }
+        }
+
+        function updateWordCount() {
+            const text = document.getElementById('notesEditor').innerText;
+            const words = text.trim().split(/\s+/).filter(word => word.length > 0);
+            document.getElementById('wordCount').textContent = words.length;
+        }
+
+        // AI Functions
+        function generateSummary() {
+            const notes = document.getElementById('notesEditor').innerText;
+            if (notes.trim().length < 50) {
+                showToast(translations[currentLang].writeMoreForSummary);
+                return;
+            }
+            
+            // Simulate AI summary generation
+            const summary = generateAISummary(notes);
+            showAISuggestions([summary]);
+        }
+
+        function generateAISummary(text) {
+            const keywords = {
+                ar: ['مهمة', 'قرار', 'توصية', 'تحدي', 'فرصة', 'خطوة'],
+                en: ['task', 'decision', 'recommendation', 'challenge', 'opportunity', 'step'],
+                tr: ['görev', 'karar', 'tavsiye', 'zorluk', 'fırsat', 'adım']
+            };
+            
+            const currentKeywords = keywords[currentLang] || keywords.ar;
+            let summary = currentLang === 'ar' ? "🤖 ملخص ذكي:\n\n" :
+                         currentLang === 'tr' ? "🤖 AI Özet:\n\n" :
+                         "🤖 AI Summary:\n\n";
+            
+            currentKeywords.forEach(keyword => {
+                if (text.includes(keyword)) {
+                    summary += currentLang === 'ar' ? `• تم تحديد ${keyword} في الاجتماع\n` :
+                              currentLang === 'tr' ? `• Toplantıda ${keyword} belirlendi\n` :
+                              `• ${keyword} identified in meeting\n`;
+                }
+            });
+            
+            if (tasks.length > 0) {
+                summary += currentLang === 'ar' ? `\n• عدد المهام المطلوبة: ${tasks.length}\n` :
+                          currentLang === 'tr' ? `\n• Toplam Görevler: ${tasks.length}\n` :
+                          `\n• Total Tasks: ${tasks.length}\n`;
+                summary += currentLang === 'ar' ? `• المهام المكتملة: ${tasks.filter(t => t.completed).length}\n` :
+                          currentLang === 'tr' ? `• Tamamlanan Görevler: ${tasks.filter(t => t.completed).length}\n` :
+                          `• Completed Tasks: ${tasks.filter(t => t.completed).length}\n`;
+            }
+            
+            summary += currentLang === 'ar' ? `\n• مدة الاجتماع: ${document.getElementById('timerDisplay').textContent}\n` :
+                      currentLang === 'tr' ? `\n• Toplantı Süresi: ${document.getElementById('timerDisplay').textContent}\n` :
+                      `\n• Meeting Duration: ${document.getElementById('timerDisplay').textContent}\n`;
+            summary += currentLang === 'ar' ? `• عدد الحضور: ${attendees.length}` :
+                      currentLang === 'tr' ? `• Katılımcı Sayısı: ${attendees.length}` :
+                      `• Attendees: ${attendees.length}`;
+            
+            return summary;
+        }
+
+        function showAISuggestions(suggestions) {
+            const container = document.getElementById('aiSuggestions');
+            const list = document.getElementById('suggestionsList');
+            
+            list.innerHTML = suggestions.map(suggestion => `
+                <div class="ai-suggestion p-3 rounded-lg cursor-pointer hover:shadow-md transition" onclick="insertSuggestion('${suggestion}')">
+                    <p class="text-sm text-gray-700">${suggestion}</p>
+                </div>
+            `).join('');
+            
+            container.classList.remove('hidden');
+        }
+
+        function insertSuggestion(text) {
+            const editor = document.getElementById('notesEditor');
+            editor.innerHTML += `\n\n${text}`;
+            document.getElementById('aiSuggestions').classList.add('hidden');
+            updateWordCount();
+        }
+
+        // Templates
+        function loadTemplate() {
+            document.getElementById('templatesModal').classList.remove('hidden');
+        }
+
+        function closeTemplatesModal() {
+            document.getElementById('templatesModal').classList.add('hidden');
+        }
+
+        function loadTemplateContent(type) {
+            const templates = {
+                board: {
+                    title: currentLang === 'ar' ? "اجتماع مجلس الإدارة" :
+                           currentLang === 'tr' ? "Yönetim Kurulu Toplantısı" :
+                           "Board Meeting",
+                    agenda: currentLang === 'ar' ? "1. اعتماد محضر الاجتماع السابق\n2. مراجعة التقارير المالية\n3. مناقشة الاستراتيجية المستقبلية\n4. أي أعمال أخرى" :
+                            currentLang === 'tr' ? "1. Önceki toplantı tutanağının onaylanması\n2. Finansal raporların gözden geçirilmesi\n3. Gelecek strateji tartışması\n4. Diğer işler" :
+                            "1. Approval of previous meeting minutes\n2. Review of financial reports\n3. Discussion of future strategy\n4. Any other business",
+                    notes: currentLang === 'ar' ? "📋 **محضر اجتماع مجلس الإدارة**\n\n**الحضور:**\n- رئيس مجلس الإدارة\n- الأعضاء الرئيسيون\n- مدير التنفيذي\n\n**القرارات:**\n1. تم اعتماد التقرير المالي\n2. " :
+                           currentLang === 'tr' ? "📋 **Yönetim Kurulu Toplantı Tutanağı**\n\n**Katılımcılar:**\n- Yönetim Kurulu Başkanı\n- Ana Üyeler\n- İcra Direktörü\n\n**Kararlar:**\n1. Finansal rapor onaylandı\n2. " :
+                           "📋 **Board Meeting Minutes**\n\n**Attendees:**\n- Board Chairman\n- Key Members\n- Executive Director\n\n**Decisions:**\n1. Financial report approved\n2. "
+                },
+                project: {
+                    title: currentLang === 'ar' ? "اجتماع متابعة المشروع" :
+                           currentLang === 'tr' ? "Proje Takip Toplantısı" :
+                           "Project Meeting",
+                    agenda: currentLang === 'ar' ? "1. مراجعة التقدم المنجز\n2. التحديات الحالية\n3. الخطط للمرحلة القادمة\n4. توزيع المهام" :
+                            currentLang === 'tr' ? "1. Tamamlanan ilerlemenin gözden geçirilmesi\n2. Mevcut zorluklar\n3. Sonraki aşama için planlar\n4. Görev dağıtımı" :
+                            "1. Review of completed progress\n2. Current challenges\n3. Plans for next phase\n4. Task assignment",
+                    notes: currentLang === 'ar' ? "📊 **اجتماع متابعة المشروع**\n\n**التقدم:**\n- المهمة 1: مكتملة 100%\n- المهمة 2: مكتملة 75%\n- المهمة 3: مكتملة 50%\n\n**التحديات:**\n1. " :
+                           currentLang === 'tr' ? "📊 **Proje Takip Toplantısı**\n\n**İlerleme:**\n- Görev 1: %100 tamamlandı\n- Görev 2: %75 tamamlandı\n- Görev 3: %50 tamamlandı\n\n**Zorluklar:**\n1. " :
+                           "📊 **Project Meeting**\n\n**Progress:**\n- Task 1: 100% complete\n- Task 2: 75% complete\n- Task 3: 50% complete\n\n**Challenges:**\n1. "
+                },
+                team: {
+                    title: currentLang === 'ar' ? "اجتماع الفريق الأسبوعي" :
+                           currentLang === 'tr' ? "Haftalık Takım Toplantısı" :
+                           "Weekly Team Meeting",
+                    agenda: currentLang === 'ar' ? "1. إنجازات الأسبوع الماضي\n2. خطط الأسبوع الحالي\n3. نقاط تحتاج للتنسيق\n4. دعم الفريق" :
+                            currentLang === 'tr' ? "1. Geçen haftanın başarıları\n2. Bu haftanın planları\n3. Koordinasyon gerektiren noktalar\n4. Takım desteği" :
+                            "1. Last week achievements\n2. This week plans\n3. Points needing coordination\n4. Team support",
+                    notes: currentLang === 'ar' ? "👥 **اجتماع الفريق الأسبوعي**\n\n**الإنجازات:**\n- \n\n**الخطط:**\n- \n\n**التنسيق:**\n- " :
+                           currentLang === 'tr' ? "👥 **Haftalık Takım Toplantısı**\n\n**Başarılar:**\n- \n\n**Planlar:**\n- \n\n**Koordinasyon:**\n- " :
+                           "👥 **Weekly Team Meeting**\n\n**Achievements:**\n- \n\n**Plans:**\n- \n\n**Coordination:**\n- "
+                },
+                client: {
+                    title: currentLang === 'ar' ? "اجتماع مع العميل" :
+                           currentLang === 'tr' ? "Müşteri Toplantısı" :
+                           "Client Meeting",
+                    agenda: currentLang === 'ar' ? "1. عرض الخدمات/المنتجات\n2. مناقشة احتياجات العميل\n3. التسعير والجداول الزمنية\n4. الخطوات التالية" :
+                            currentLang === 'tr' ? "1. Hizmetler/Ürünlerin sunumu\n2. Müşteri ihtiyaçlarının tartışılması\n3. Fiyatlandırma ve zaman çizelgeleri\n4. Sonraki adımlar" :
+                            "1. Presentation of services/products\n2. Discussion of client needs\n3. Pricing and timelines\n4. Next steps",
+                    notes: currentLang === 'ar' ? "🤝 **اجتماع مع العميل**\n\n**المشاركين:**\n- ممثل العميل\n- فريق المبيعات\n- فريق التقني\n\n**النقاط الرئيسية:**\n1. " :
+                           currentLang === 'tr' ? "🤝 **Müşteri Toplantısı**\n\n**Katılımcılar:**\n- Müşteri temsilcisi\n- Satış ekibi\n- Teknik ekip\n\n**Ana Noktalar:**\n1. " :
+                           "🤝 **Client Meeting**\n\n**Participants:**\n- Client representative\n- Sales team\n- Technical team\n\n**Key Points:**\n1. "
+                }
+            };
+            
+            const template = templates[type];
+            if (template) {
+                document.getElementById('meetingTitle').value = template.title;
+                document.getElementById('agenda').value = template.agenda;
+                document.getElementById('notesEditor').innerHTML = template.notes.replace(/\n/g, '<br>');
+                updateWordCount();
+                closeTemplatesModal();
+                showToast(translations[currentLang].templateLoaded);
+            }
+        }
+
+        // Export Functions
+        function exportToPDF() {
+            showToast(translations[currentLang].preparingPDF);
+            // Simulate PDF generation
+            setTimeout(() => {
+                const content = generateMeetingContent();
+                const blob = new Blob([content], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                const filename = currentLang === 'ar' ? `محضر_اجتماع_${new Date().toLocaleDateString('ar-SA')}.txt` :
+                               currentLang === 'tr' ? `toplanti_tutanagi_${new Date().toLocaleDateString('tr-TR')}.txt` :
+                               `meeting_minutes_${new Date().toLocaleDateString('en-US')}.txt`;
+                a.download = filename;
+                a.click();
+                URL.revokeObjectURL(url);
+                showToast(translations[currentLang].exportedSuccessfully);
+            }, 1000);
+        }
+
+        function exportToWord() {
+            showToast(translations[currentLang].preparingWord);
+            // Simulate Word generation
+            setTimeout(() => {
+                const content = generateMeetingContent();
+                const blob = new Blob([content], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                const filename = currentLang === 'ar' ? `محضر_اجتماع_${new Date().toLocaleDateString('ar-SA')}.doc` :
+                               currentLang === 'tr' ? `toplanti_tutanagi_${new Date().toLocaleDateString('tr-TR')}.doc` :
+                               `meeting_minutes_${new Date().toLocaleDateString('en-US')}.doc`;
+                a.download = filename;
+                a.click();
+                URL.revokeObjectURL(url);
+                showToast(translations[currentLang].exportedSuccessfully);
+            }, 1000);
+        }
+
+        function shareViaEmail() {
+            const subject = encodeURIComponent(document.getElementById('meetingTitle').value || (currentLang === 'ar' ? 'محضر اجتماع' : currentLang === 'tr' ? 'Toplantı Tutanağı' : 'Meeting Minutes'));
+            const body = encodeURIComponent(generateMeetingContent());
+            window.open(`mailto:?subject=${subject}&body=${body}`);
+        }
+
+        function generateShareLink() {
+            showToast(translations[currentLang].shareLinkCreated);
+            // Simulate link generation
+            const link = `https://smart-meeting.app/share/${Date.now()}`;
+            navigator.clipboard.writeText(link);
+            showToast(translations[currentLang].linkCopied);
+        }
+
+        function generateMeetingContent() {
+            const title = document.getElementById('meetingTitle').value;
+            const date = document.getElementById('meetingDateTime').value;
+            const location = document.getElementById('meetingLocation').value;
+            const agenda = document.getElementById('agenda').value;
+            const notes = document.getElementById('notesEditor').innerText;
+            
+            let content = currentLang === 'ar' ? "محضر الاجتماع\n" :
+                         currentLang === 'tr' ? "Toplantı Tutanağı\n" :
+                         "Meeting Minutes\n";
+            content += "==================\n\n";
+            content += currentLang === 'ar' ? `العنوان: ${title}\n` :
+                      currentLang === 'tr' ? `Başlık: ${title}\n` :
+                      `Title: ${title}\n`;
+            content += currentLang === 'ar' ? `التاريخ: ${new Date(date).toLocaleDateString('ar-SA')}\n` :
+                      currentLang === 'tr' ? `Tarih: ${new Date(date).toLocaleDateString('tr-TR')}\n` :
+                      `Date: ${new Date(date).toLocaleDateString('en-US')}\n`;
+            content += currentLang === 'ar' ? `الوقت: ${new Date(date).toLocaleTimeString('ar-SA')}\n` :
+                      currentLang === 'tr' ? `Saat: ${new Date(date).toLocaleTimeString('tr-TR')}\n` :
+                      `Time: ${new Date(date).toLocaleTimeString('en-US')}\n`;
+            content += currentLang === 'ar' ? `المكان: ${location}\n\n` :
+                      currentLang === 'tr' ? `Konum: ${location}\n\n` :
+                      `Location: ${location}\n\n`;
+            
+            if (attendees.length > 0) {
+                content += currentLang === 'ar' ? "الحضور:\n" :
+                          currentLang === 'tr' ? "Katılımcılar:\n" :
+                          "Attendees:\n";
+                content += attendees.map(a => `- ${a}`).join('\n');
+                content += "\n\n";
+            }
+            
+            content += currentLang === 'ar' ? "جدول الأعمال:\n" :
+                      currentLang === 'tr' ? "Gündem:\n" :
+                      "Agenda:\n";
+            content += `${agenda}\n\n`;
+            
+            content += currentLang === 'ar' ? "الملاحظات:\n" :
+                      currentLang === 'tr' ? "Notlar:\n" :
+                      "Notes:\n";
+            content += `${notes}\n\n`;
+            
+            if (tasks.length > 0) {
+                content += currentLang === 'ar' ? "المهام المطلوبة:\n" :
+                          currentLang === 'tr' ? "Gereken Görevler:\n" :
+                          "Action Items:\n";
+                tasks.forEach(task => {
+                    content += `- [${task.completed ? '✓' : ' '}] ${task.text} (${task.priority})\n`;
+                });
+            }
+            
+            return content;
+        }
+
+        // Settings
+        function showSettings() {
+            document.getElementById('settingsModal').classList.remove('hidden');
+        }
+
+        function closeSettingsModal() {
+            document.getElementById('settingsModal').classList.add('hidden');
+        }
+
+        function saveSettings() {
+            const autoSave = document.getElementById('autoSave').checked;
+            const aiSuggestions = document.getElementById('aiSuggestions').checked;
+            
+            localStorage.setItem('autoSave', autoSave);
+            localStorage.setItem('aiSuggestions', aiSuggestions);
+            
+            if (autoSave) {
+                startAutoSave();
+            } else {
+                stopAutoSave();
+            }
+            
+            closeSettingsModal();
+            showToast(translations[currentLang].settingsSaved);
+        }
+
+        // Auto Save
+        function startAutoSave() {
+            if (autoSaveInterval) return;
+            
+            autoSaveInterval = setInterval(() => {
+                saveData();
+            }, 30000); // Save every 30 seconds
+        }
+
+        function stopAutoSave() {
+            if (autoSaveInterval) {
+                clearInterval(autoSaveInterval);
+                autoSaveInterval = null;
+            }
+        }
+
+        function saveData() {
+            const data = {
+                title: document.getElementById('meetingTitle').value,
+                date: document.getElementById('meetingDateTime').value,
+                location: document.getElementById('meetingLocation').value,
+                agenda: document.getElementById('agenda').value,
+                notes: document.getElementById('notesEditor').innerHTML,
+                attendees: attendees,
+                tasks: tasks,
+                timer: timerSeconds,
+                language: currentLang
+            };
+            
+            localStorage.setItem('meetingData', JSON.stringify(data));
+        }
+
+        function loadSavedData() {
+            const saved = localStorage.getItem('meetingData');
+            if (saved) {
+                const data = JSON.parse(saved);
+                
+                document.getElementById('meetingTitle').value = data.title || '';
+                document.getElementById('meetingDateTime').value = data.date || '';
+                document.getElementById('meetingLocation').value = data.location || '';
+                document.getElementById('agenda').value = data.agenda || '';
+                document.getElementById('notesEditor').innerHTML = data.notes || '';
+                
+                attendees = data.attenders || [];
+                tasks = data.tasks || [];
+                timerSeconds = data.timer || 0;
+                
+                // Load language if saved
+                if (data.language && ['ar', 'en', 'tr'].includes(data.language)) {
+                    currentLang = data.language;
+                    document.getElementById('languageSelector').value = data.language;
+                    changeLanguage();
+                }
+                
+                updateAttendeesList();
+                updateTasksList();
+                updateTaskStats();
+                updateWordCount();
+                updateTimerDisplay();
+            }
+        }
+
+        // Utility Functions
+        function startNewMeeting() {
+            if (confirm(translations[currentLang].newMeetingConfirm)) {
+                saveData();
+                location.reload();
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.remove('hidden');
+            
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // Keyboard Shortcuts
+        document.addEventListener('keydown', function(e) {
+            // Ctrl/Cmd + S: Save
+            if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+                e.preventDefault();
+                saveData();
+                showToast(translations[currentLang].savedSuccessfully);
+            }
+            
+            // Ctrl/Cmd + N: New meeting
+            if ((e.ctrlKey || e.metaKey) && e.key === 'n') {
+                e.preventDefault();
+                startNewMeeting();
+            }
+            
+            // Ctrl/Cmd + E: Export
+            if ((e.ctrlKey || e.metaKey) && e.key === 'e') {
+                e.preventDefault();
+                exportToPDF();
+            }
+        });
+
+        // Auto-save on page unload
+        window.addEventListener('beforeunload', function() {
+            saveData();
+        });
+    </script>
+</body>
+</html>
